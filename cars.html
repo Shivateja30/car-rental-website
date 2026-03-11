@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+<title>Cars</title>
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<link rel="stylesheet" href="style.css">
+
+<!-- ICONS -->
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+</head>
+
+<body class="cars-page">
+
+<header>
+
+<h2>PRANAV SELF DRIVE CARS,HYDERABAD</h2>
+
+<nav>
+<a href="index.html"><u>Home</u></a>
+<a href="aboutus.html"><u>About-us</u></a>
+
+<a href="contact.html"><u>Contact-Us</u></a>
+</nav>
+
+</header>
+
+
+<section class="cars">
+
+<h2>Available Cars</h2>
+
+<div class="car-container">
+
+
+<!-- CAR 1 -->
+
+<div class="car-card"
+onclick="showCarDetails('Baleno','₹2000/day','Petrol','No','5 Seats')">
+
+<img src="images/baleno.jpg">
+
+<h3>Baleno</h3>
+
+<p>₹2000 / day</p>
+
+</div>
+
+
+<!-- CAR 2 -->
+
+<div class="car-card"
+onclick="showCarDetails('Suzuki-Fronx','₹2300/day','Petrol','No','5 Seats')">
+
+<img src="images/suzuki-fronx.avif">
+
+<h3>Suzuki-Fronx</h3>
+
+<p>₹2300 / day</p>
+
+</div>
+
+
+<!-- CAR 3 -->
+
+<div class="car-card"
+onclick="showCarDetails('Tata-Punch','₹2500/day','Petrol','Yes','5 Seats')">
+
+<img src="images/tatapunch1.avif">
+
+<h3>Tata-Punch</h3>
+
+<p>₹2500 / day</p>
+
+</div>
+
+<!-- NEW CAR 1 -->
+
+<div class="car-card"onclick="showCarDetails('Ertiga','₹3000/day','Petrol & CNG','No','7 Seats')">
+<img src="images/ertiga.avif">
+<h3>Ertiga</h3>
+<p>₹3000/ day</p>
+</div>
+
+<!-- NEW CAR 2 -->
+
+<div class="car-card" 
+onclick="showCarDetails('Kia Sonet','₹2600/day','Petrol','yes','5 Seats')">
+<img src="images/kiasonet.jpg">
+<h3>Kia Sonet</h3>
+<p>₹2600 / day</p>
+</div>
+</div>
+
+</section>
+
+
+
+<!-- CAR DETAILS POPUP -->
+
+<div id="popup" class="popup">
+
+<div class="popup-content">
+
+<span class="close" onclick="closePopup()">&times;</span>
+
+<h2 id="carName"></h2>
+<p id="price"></p>
+<p id="fuel"></p>
+<p id="sunroof"></p>
+<p id="seats"></p>
+
+<a href="https://wa.me/919000320078?text=Hi%20I%20want%20to%20book%20a%20car" class="book-btn" target="_blank">
+Book Now
+</a>
+
+</div>
+
+</div>
+<!--icons--><section class="service-icons">
+
+<div class="service-box">
+<i class="fas fa-tags"></i>
+<h3>Low Price</h3>
+<p>Affordable car rental plans for everyone.</p>
+</div>
+
+<div class="service-box">
+<i class="fas fa-phone"></i>
+<h3>Call & Book</h3>
+<p>Quick booking with just one phone call.</p>
+</div>
+
+<div class="service-box">
+<i class="fas fa-car"></i>
+<h3>Self Drive Cars</h3>
+<p>Enjoy freedom with our self-drive vehicles.</p>
+</div>
+
+<div class="service-box">
+<i class="fas fa-clock"></i>
+<h3>24/7 Support</h3>
+<p>Customer support available anytime.</p>
+</div>
+
+<div class="service-box">
+<i class="fas fa-star"></i>
+<h3>Trusted Service</h3>
+<p>Hundreds of happy customers across the city.</p>
+</div>
+
+
+<div class="service-box">
+<i class="fas fa-shield-alt"></i>
+<h3>Safe Cars</h3>
+<p>Well maintained and sanitized vehicles.</p>
+</div>
+
+<div class="service-box">
+<i class="fas fa-map-marker-alt"></i>
+<h3>Easy Pickup</h3>
+<p>Convenient pickup and drop locations.</p>
+</div>
+
+</section>
+<!-- ================= FOOTER SECTION ================= -->
+
+<footer class="footer">
+
+<div class="footer-top">
+
+
+<h2>-********************************-</h2>
+<p>
+---Explore the city or plan a road trip with complete freedom.
+PRANAV SELF DRIVE CARS offers well-maintained, affordable
+self-drive vehicles for every journey.
+</p>
+
+</div>
+
+
+<div class="footer-container">
+
+<!-- QUICK LINKS -->
+
+<div class="footer-box">
+
+<h3>QUICK LINKS</h3>
+
+<a href="index.html">Home</a>
+<a href="aboutus.html">About Us</a>
+<a href="#">Services</a>
+<a href="cars.html">Cars List</a>
+<a href="contact.html">Contact Us</a>
+
+</div>
+
+
+<!-- QUICK CONTACT -->
+
+<div class="footer-box">
+
+<h3>QUICK CONTACT</h3>
+
+<p>Beeramguda, Plot no 42/P</p>
+<p>Road no 6 Phase 1</p>
+<p>Vandanapuri Colony</p>
+<p>Hyderabad, Telangana 502032</p>
+
+<p>📞 9000320078</p>
+<p>✉  pranavselfdrivecars@gmail.com</p>
+
+</div>
+
+
+<!-- SOCIAL MEDIA -->
+
+<div class="footer-box">
+
+<h3>FOLLOW US</h3>
+
+<div class="social-icons">
+
+
+<a href="https://wa.me/919000320078?text=Hi%20I%20want%20to%20book%20a%20car"><i class="fab fa-whatsapp"></i></a>
+
+<a href="https://www.instagram.com/pranavselfdrivecar/"><i class="fab fa-instagram"></i></a>
+
+
+</div>
+
+</div>
+
+</div>
+
+
+<div class="footer-bottom">
+
+<p>-----------------Designed & Developed By ShivatejaLagishetty ~</p>
+
+<p>Pranav Self Drive Cars © 2026 All rights reserved-----------------</p>
+
+</div>
+
+
+
+<!-- WHATSAPP -->
+
+<a href="https://wa.me/919000320078?text=Hi%20I%20want%20to%20book%20a%20carr"
+class="whatsapp"
+target="_blank">
+
+<i class="fab fa-whatsapp"></i>
+
+</a>
+
+
+
+<!-- CALL -->
+
+<a href="tel:9000320078"
+class="call">
+
+<i class="fa fa-phone"></i>
+
+</a>
+
+
+
+<script src="script.js"></script>
+
+</body>
+</html>
