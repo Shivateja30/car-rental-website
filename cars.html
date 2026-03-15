@@ -32,7 +32,7 @@ href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
 
 <section class="cars">
 
-<h2>Available Cars</h2>
+<h2>.........Available Cars........</h2>
 
 <div class="car-container">
 
@@ -40,7 +40,20 @@ href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
 <!-- CAR 1 -->
 
 <div class="car-card"
-onclick="showCarDetails('Baleno','₹2000/day','Petrol','No','5 Seats')">
+onclick="showCarDetails(
+'Baleno',
+'₹2000/day',
+'Petrol',
+'No',
+'5 Seats',
+[
+'images/real balenoblue1.jpeg',
+'images/real balenoblue3.jpeg',
+'images/realbalenoblue2.jpeg',
+'images/real balenored1.jpeg',
+'images/realbaleno red2.jpeg'
+]
+)">
 
 <img src="images/baleno.jpg">
 
@@ -54,7 +67,14 @@ onclick="showCarDetails('Baleno','₹2000/day','Petrol','No','5 Seats')">
 <!-- CAR 2 -->
 
 <div class="car-card"
-onclick="showCarDetails('Suzuki-Fronx','₹2300/day','Petrol','No','5 Seats')">
+onclick="showCarDetails('Suzuki-Fronx','₹2300/day','Petrol','No','5 Seats',[
+'images/realfronex2.jpeg',
+'images/realfronex3.jpeg',
+'images/realfronex4.jpeg',
+'images/realfronex5.jpeg',
+'images/realfronexx6.jpeg',
+'images/realfronx1.jpeg'
+])">
 
 <img src="images/suzuki-fronx.avif">
 
@@ -68,7 +88,12 @@ onclick="showCarDetails('Suzuki-Fronx','₹2300/day','Petrol','No','5 Seats')">
 <!-- CAR 3 -->
 
 <div class="car-card"
-onclick="showCarDetails('Tata-Punch','₹2500/day','Petrol','Yes','5 Seats')">
+onclick="showCarDetails('Tata-Punch','₹2500/day','Petrol','Yes','5 Seats',[
+'images/realtatapunch4.jpeg',
+'images/realtatapunch3.jpeg',
+'images/realtatapunch2.jpeg',
+'images/realtatapunch1.jpeg'    
+])">
 
 <img src="images/tatapunch1.avif">
 
@@ -80,7 +105,14 @@ onclick="showCarDetails('Tata-Punch','₹2500/day','Petrol','Yes','5 Seats')">
 
 <!-- NEW CAR 1 -->
 
-<div class="car-card"onclick="showCarDetails('Ertiga','₹3000/day','Petrol & CNG','No','7 Seats')">
+<div class="car-card"onclick="showCarDetails('Ertiga','₹3000/day','Petrol & CNG','No','7 Seats',[
+'images/realertiga6.jpeg',
+'images/realertiga5.jpeg',
+'images/realertiga4.jpeg',
+'images/realertiga3.jpeg',
+'images/realertiga2.jpeg',
+'images/realertiga2.jpeg'
+])">
 <img src="images/ertiga.avif">
 <h3>Ertiga</h3>
 <p>₹3000/ day</p>
@@ -89,10 +121,34 @@ onclick="showCarDetails('Tata-Punch','₹2500/day','Petrol','Yes','5 Seats')">
 <!-- NEW CAR 2 -->
 
 <div class="car-card" 
-onclick="showCarDetails('Kia Sonet','₹2600/day','Petrol','yes','5 Seats')">
+onclick="showCarDetails('Kia Sonet','₹2600/day','Petrol','yes','5 Seats',[
+
+'images/realkia4.jpeg',
+'images/realkia1.jpeg',
+'images/realkia2.jpeg',
+'images/realkia3.jpeg'
+])">
 <img src="images/kiasonet.jpg">
 <h3>Kia Sonet</h3>
 <p>₹2600 / day</p>
+</div>
+<!-- NEW CAR 3 -->
+
+<div class="car-card"
+onclick="showCarDetails('innova Crysta','₹4800/day','Petrol','No','7 Seats',[
+
+'images/realinnova1.jpeg',
+'images/realinnova2.jpeg',
+'images/realinnova3.jpeg',
+'images/realinnova4.jpeg'
+])">
+
+<img src="images/innova-crysta.webp">
+
+<h3>Innova Crysta</h3>
+
+<p>₹4800 / day</p>
+
 </div>
 </div>
 
@@ -109,6 +165,10 @@ onclick="showCarDetails('Kia Sonet','₹2600/day','Petrol','yes','5 Seats')">
 <span class="close" onclick="closePopup()">&times;</span>
 
 <h2 id="carName"></h2>
+
+<!-- IMAGE GALLERY -->
+<div class="car-gallery" id="carGallery"></div>
+
 <p id="price"></p>
 <p id="fuel"></p>
 <p id="sunroof"></p>
@@ -117,6 +177,20 @@ onclick="showCarDetails('Kia Sonet','₹2600/day','Petrol','yes','5 Seats')">
 <a href="https://wa.me/919000320078?text=Hi%20I%20want%20to%20book%20a%20car" class="book-btn" target="_blank">
 Book Now
 </a>
+
+</div>
+</div>
+<!-- IMAGE VIEWER / SLIDER -->
+
+<div id="imageViewer" class="image-viewer">
+
+<span class="close-viewer" onclick="closeViewer()">&times;</span>
+
+<span class="arrow left" onclick="prevImage()">&#10094;</span>
+
+<img id="viewerImg">
+
+<span class="arrow right" onclick="nextImage()">&#10095;</span>
 
 </div>
 

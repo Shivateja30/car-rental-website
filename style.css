@@ -8,14 +8,20 @@ font-family:'Poppins',sans-serif;
 
 
 
-
+.home-page nav{
+display:flex;
+gap:13px;
+flex-wrap:nowrap;
+align-items:center;
+margin-left:auto;   /* ADDED - pushes links to right */
+}
 /* ================= HEADER / NAVBAR ================= */
 
 .home-page header{
 display:flex;
 justify-content:space-between;
 align-items:center;
-background:rgba(47, 157, 155, 0.4);
+background:rgba(83, 214, 214, 0.3);
 color:white;
 padding:18px 10px 18px 40px; 
 position:absolute;
@@ -25,11 +31,15 @@ left:0;
 box-sizing:border-box;
 z-index:100;
 overflow:hidden;
+flex-wrap:nowrap;   /* ADDED - prevents header items from breaking */
 }
 
 .home-page header h2{
 font-size:15px;
 letter-spacing:1px;
+color:rgb(251, 251, 45);
+white-space:nowrap;  /* ADDED - keeps title in one line */
+flex-shrink:0; 
 }
 
 .home-page nav a{
@@ -40,7 +50,22 @@ font-size:18px;
 font-weight:600;
 transition:0.3s;
 position:relative;
+left:0px;
+white-space:nowrap;   /* ADDED - keeps each link in one line */
 }
+
+/* Slightly improved nav layout */
+
+nav{
+display:flex;
+gap:13px;   
+flex-wrap:nowrap;   /* ADDED - prevents link wrapping */
+align-items:center; /* ADDED */
+margin-left:auto;   /* pushes links to right side */
+padding-right:20px;
+}
+
+/* existing hover */
 
 .home-page nav a:hover{
 color:orange;
@@ -48,9 +73,11 @@ color:orange;
 
 
 /* ================= NAVBAR HOVER EFFECT ================= */
+
 u{
-    color:rgb(255, 255, 255);
+color:rgb(255, 255, 255);
 }
+
 .home-page nav a::after{
 content:"";
 position:absolute;
@@ -65,6 +92,7 @@ transition:0.3s;
 .home-page nav a:hover::after{
 width:100%;
 }
+
 
 /* ================= FOOTER ================= */
 
@@ -158,7 +186,7 @@ color:#ccc;
 background-image:url("images/homebackground.jpg");
 background-size:cover;
 background-position:center;
-height:70vh;
+height:90vh;
 display:flex;
 align-items:center;
 justify-content:center;
@@ -188,6 +216,7 @@ animation:fadeIn 2s;
 .hero h1{
 font-size:25px;
 margin-bottom:10px;
+color:rgb(255, 255, 56);
 }
 
 .hero p{
@@ -211,6 +240,179 @@ background:rgba(0,0,0,0.5);
 position:relative;
 z-index:2;
 animation:fadeIn 2s;
+top:10px;
+}
+
+
+.new-car-text{
+margin-top:10px;
+color:hsl(0, 0%, 100%);
+font-size:20px;
+font-weight:bold;
+animation:pulseText 1.5s infinite;
+
+}
+
+@keyframes pulseText{
+0%{opacity:1;}
+50%{opacity:0.5;}
+100%{opacity:1;}
+}
+/* HERO CALL BUTTON */
+
+.hero-call{
+position: relative;
+top: 160px;   /* move numbers down */
+text-align:left;
+}
+.hero-call a{
+color:white;
+text-decoration:none;
+font-size:16px;
+font-weight:bold;
+display:block;
+margin-top:20px;
+}
+.hero-call a i{
+margin-right:6px;
+}
+/* ================= OFFER BADGE ================= */
+
+.hero{
+position:relative;
+}
+
+.offer-badge{
+position:absolute;
+top:590px;
+
+width:250px;
+z-index:10;
+animation:floatOffer 3s ease-in-out infinite;
+}
+
+.offer-badge img{
+width:100%;
+}
+
+.offer-content{
+position:absolute;
+top:50%;
+left:50%;   
+transform:translate(-50%, -50%);
+text-align:center;
+color:black;
+font-weight:bold;
+}
+
+.offer-content h3{
+font-size:18px;
+}
+
+.offer-content h2{
+color:red;
+font-size:32px;
+animation:pulsePrice 1.5s infinite;
+left:50px;
+}
+
+.offer-content p{
+font-size:14px;
+}
+
+/* FLOAT ANIMATION */
+
+@keyframes floatOffer{
+0%{transform:translateY(0);}
+50%{transform:translateY(-12px);}
+100%{transform:translateY(0);}
+}
+
+
+/* ================= CALL SECTION ================= */
+
+.call-section{
+text-align:right;
+    
+top:300px;
+}
+
+.phone-container{
+position:relative;
+display:inline-block;
+animation:phoneFloat 3s ease-in-out infinite;
+right:0px;
+top:140px; 
+}
+
+.phone-container img{
+width:380px;
+max-width:8 0%;
+}
+
+/* FLOAT PHONE */
+
+@keyframes phoneFloat{
+0%{transform:translateY(0);}
+50%{transform:translateY(-20px);}
+100%{transform:translateY(0);}
+}
+
+
+/* BUBBLE TEXT */
+
+.bubble-text{
+position:absolute;
+top:90px;
+left:190px;
+font-weight:bold;
+font-size:14px;
+animation:blinkText 1.5s infinite;
+}
+
+.bubble-text span{
+color:red;
+}
+
+
+/* PHONE NUMBERS */
+
+.phone-numbers{
+position:absolute;
+top:210px;
+left:80px;
+text-align:center;
+}
+
+.phone-numbers a{
+display:block;
+text-decoration:none;
+color:yellow;
+font-weight:bold;
+font-size:16px;
+animation:pulseNumber 1.5s infinite;
+}
+/* PRICE PULSE */
+
+@keyframes pulsePrice{
+0%{transform:scale(1);}
+50%{transform:scale(1.1);}
+100%{transform:scale(1);}
+}
+
+/* TEXT BLINK */
+
+@keyframes blinkText{
+0%,100%{opacity:1;}
+50%{opacity:0.5;}
+}
+
+/* PHONE NUMBER PULSE */
+
+@keyframes pulseNumber{
+0%{transform:scale(1);}
+50%{transform:scale(1.05);}
+100%{transform:scale(1);}
 }
 
 
@@ -343,7 +545,7 @@ width:100%;
 .cars{
 padding:50px;
 text-align:center;
-margin-top:80px;
+margin-top:100px;
 }
 
 .car-container{
@@ -352,13 +554,7 @@ grid-template-columns:repeat(3,1fr);
 gap:25px;
 padding:40px;
 }
-.car-card:nth-child(4){
-grid-column:2;
-}
 
-.car-card:nth-child(5){
-grid-column:3;
-}
 
 .car-card{
 background:white;
@@ -386,8 +582,93 @@ grid-template-columns:1fr;
 .car-card:nth-child(5){
 grid-column:auto;
 }
+}
+.car-gallery{
+display:grid;
+grid-template-columns:repeat(2,1fr);
+gap:10px;
+margin:15px 0;
+}
+
+.car-gallery img{
+width:100%;
+border-radius:8px;
+height:120px;
+object-fit:cover;
+}
+/* IMAGE ZOOM VIEWER */
+
+.image-viewer{
+
+display:none;
+position:fixed;
+
+top:0;
+left:0;
+
+width:100%;
+height:100%;
+
+background:rgba(0,0,0,0.9);
+
+justify-content:center;
+align-items:center;
+
+z-index:2000;
 
 }
+
+.image-viewer img{
+
+max-width:90%;
+max-height:90%;
+
+border-radius:10px;
+
+}
+
+.close-viewer{
+
+position:absolute;
+
+top:20px;
+right:40px;
+
+font-size:40px;
+
+color:white;
+
+cursor:pointer;
+
+}
+.arrow{
+
+position:absolute;
+top:50%;
+
+font-size:40px;
+color:white;
+
+cursor:pointer;
+
+padding:10px;
+
+transform:translateY(-50%);
+
+}
+
+.arrow.left{
+left:40px;
+}
+
+.arrow.right{
+right:40px;
+}
+
+.arrow:hover{
+color:orange;
+}
+
 /* ================= CARS PAGE BACKGROUND ================= */
 
 .cars-page{
@@ -477,8 +758,8 @@ transform:translateY(0);
 display:flex;
 justify-content:space-between;
 align-items:center;
-background:rgba(47, 157, 155, 0.4   );
-color:white;
+background:rgba(122, 42, 156, 0.51);
+color:rgb(174, 100, 36);
 padding:18px 10px 18px 40px; 
 position:absolute;
 width:100%;
@@ -492,10 +773,11 @@ overflow:hidden;
 .about-page header h2{
 font-size:15px;
 letter-spacing:1px;
+color:rgb(210, 244, 100);
 }
 
 .about-page nav a{
-color:rgba(255,255,255,1);
+color:rgb(255, 255, 255);
 margin-left:15px;
 text-decoration:none;
 font-size:18px;
@@ -531,6 +813,7 @@ font-family:Arial, Helvetica, sans-serif;
 /*background images for about page*/
 .benefits{
 position:relative;
+margin-top:95px;   /* ADD THIS */
 padding:80px 10%;
 text-align:center;
 background-image:url("images/aboutus1.jpg");
@@ -666,55 +949,7 @@ display:none;
 
 }
 
-/* ================= VISION & MISSION SECTION ================= */
-/*------unused
-.vision{
-display:flex;
-justify-content:center;
-gap:30px;
-padding:40px;
-flex-wrap:wrap;
-}
 
-.card{
-background:#ffffff;
-padding:25px;
-border-radius:10px;
-width:260px;
-text-align:center;
-box-shadow:0px 3px 12px rgba(0,0,0,0.15);
-transition:0.3s;
-}
-
-.card:hover{
-transform:translateY(-5px);
-}
-
-.card i{
-font-size:30px;
-color:#0b2b57;
-margin-bottom:10px;
-}
-*/
-
-/* ================= EXPERIENCE SECTION ================= */
-/*-------unused
-.experience{
-display:flex;
-align-items:center;
-justify-content:center;
-gap:30px;
-padding:40px;
-flex-wrap:wrap;
-}
-
-.experience img{
-width:350px;
-border-radius:10px; 
-box-shadow:0px 4px 12px rgba(0,0,0,0.2);
-}*/
-/*---how to book*/
-/* RENT PROCESS SECTION */
 
 .rent-process{
 padding:100px 10%;
@@ -797,13 +1032,154 @@ flex-direction:column;
 
 /* ================= CONTACT PAGE ================= */
 
+/* ================= MOBILE RESPONSIVE ================= */
+/* CONTACT PAGE BACKGROUND */
+
+.contact-page{
+
+background:
+linear-gradient(rgba(10,40,80,0.85), rgba(10,40,80,0.85)),
+url("images/baleno.jpg");
+
+background-size: cover;
+background-position: center;
+background-repeat: no-repeat;
+background-attachment: fixed;
+
+min-height:100vh;
+
+}
+
+@media (max-width:768px){
+
+header{
+flex-direction:column;
+text-align:center;
+padding:15px;
+}
+
+nav{
+margin-top:10px;
+}
+
+nav a{
+display:inline-block;
+margin:8px;
+font-size:16px;
+}
+
+/* CONTACT SECTION */
+
+.contact-wrapper{
+display:flex;
+flex-direction:column;
+align-items:center;
+padding:40px 20px;
+gap:30px;
+}
+
+/* MAP */
+
+.map-container{
+width:100%;
+max-width:100%;
+}
+
+.map-container iframe{
+width:100%;
+height:320px;
+border-radius:10px;
+}
+
+/* CONTACT CARD */
+
+.contact-card{
+width:100%;
+max-width:400px;
+padding:25px;
+}
+
+/* BANNER */
+
+.contact-banner{
+text-align:center;
+padding:30px 20px;
+margin-top:80px;
+}
+
+.banner-text h1{
+font-size:30px;
+}
+
+.banner-text p{
+font-size:16px;
+}
+
+/* FOOTER */
+
+.footer-container{
+display:flex;
+flex-direction:column;
+align-items:center;
+text-align:center;
+gap:20px;
+}
+
+.footer-bottom{
+flex-direction:column;
+gap:10px;
+text-align:center;
+}
+
+}
+
+/* EXTRA SMALL PHONES */
+
+@media (max-width:480px){
+
+header h2{
+font-size:14px;
+}
+
+nav a{
+font-size:14px;
+margin:6px;
+}
+
+.banner-text h1{
+font-size:24px;
+color:rgb(244, 244, 244);
+}
+
+.banner-text p{
+font-size:14px;
+}
+
+.contact-text h3{
+font-size:14px;
+}
+
+.contact-text p{
+font-size:13px;
+}
+
+.map-container iframe{
+height:260px;
+}
+
+.contact-card{
+padding:20px;
+}
+
+}
 /*header*/
+
 .contact-page header{
 display:flex;
 justify-content:space-between;
 align-items:center;
-background:rgba(4, 8, 8, 0.889);
-color:white;
+background:rgba(83, 214, 214, 0.3);
+color:rgb(248, 245, 43);
 padding:18px 10px 18px 40px; 
 position:absolute;
 width:100%;
@@ -814,24 +1190,38 @@ z-index:100;
 overflow:hidden;
 }
 
+/* MODIFIED: applied navcontact style to nav also */
+
+.navcontact,
+.contact-page nav{
+display:flex;
+gap:10px;   /* space between links */
+justify-content:center;
+flex-wrap:nowrap;   /* keeps all links in one line */
+}
+
+/* original code kept */
+
 .contact-page header h2{
 font-size:15px;
-letter-spacing:1px;
+letter-spacing:2px;
 }
 
 .contact-page nav a{
-color:rgba(255,255,255,1);
+color:rgb(255, 255, 255);
 margin-left:15px;
 text-decoration:none;
 font-size:18px;
 font-weight:600;
 transition:0.3s;
 position:relative;
+white-space:nowrap;  /* prevents line break */
 }
 
-.contact-page nav a:hover{
+nav a:hover{
 color:orange;
 }
+
 .contact-page nav a::after{
 content:"";
 position:absolute;
@@ -846,171 +1236,148 @@ transition:0.3s;
 .contact-page nav a:hover::after{
 width:100%;
 }
-/*-----headerend*/
-/* FULL CONTACT PAGE BACKGROUND */
-
-.contact-page{
-background:linear-gradient(rgba(10,40,80,0.8),rgba(10,40,80,0.8)),
-url("https://media.zigcdn.com/media/model/2026/Feb/new-tata-punch_600x400.jpg");
-background-size:cover;
-background-position:center;
-padding-bottom:100px;
-}
 
 .contact-banner{
-width:100%;
-min-height:120px;
-display:flex;
-align-items:center;
-justify-content:center;
-font-size:32px;
-font-weight:bold;
-margin-top:80px;
-color:white;
-}
-
-
-.contact{
-padding:40px;
+margin-top:150px;
 text-align:center;
-}
-/*--unused
-.contact input,
-.contact textarea{
-display:block;
-width:60%;
-margin:12px auto;
-padding:12px;
-border-radius:5px;
-border:1px solid #ccc;
-}
-
-.contact button{
-background:orange;
-border:none;
 color:white;
-padding:10px 20px;
-border-radius:5px;
-cursor:pointer;
 }
 
-.contact button:hover{
-background:#ff7a00;
-}*/
+.contact-page{
+color:rgb(255, 255, 255);
+}
+
+.aa{
+color:#25D366;   /* green */
+text-decoration:none;
+}
+/* ================= MOBILE VIEW ================= */
+
+@media (max-width:768px){
+
+header{
+flex-direction:column;
+align-items:flex-start;
+padding:15px;
+}
+
+header h2{
+font-size:14px;
+margin-bottom:10px;
+}
+
+nav{
+display:flex;
+flex-wrap:wrap;
+gap:10px;
+}
+
+nav a{
+font-size:14px;
+}
+
+/* CONTACT WRAPPER */
 
 .contact-wrapper{
-display:flex;
-justify-content:center;
-align-items:flex-start;
-gap:60px;
-padding:80px 100px;
+flex-direction:column;
+padding:20px;
+gap:30px;
+align-items:center;
 }
 
-
-/* GOOGLE MAP */
+/* MAP */
 
 .map-container{
-width:600px;
-border-radius:10px;
-overflow:hidden;
-box-shadow:0 10px 25px rgba(0,0,0,0.2);
+width:100%;
 }
 
+.map-container iframe{
+width:100%;
+height:250px;
+}
 
 /* CONTACT CARD */
 
 .contact-card{
-background:#0f2c52;
-width:350px;
-padding:40px;
-border-radius:15px;
-color:white;
-box-shadow:0 10px 25px rgba(0,0,0,0.2);
+width:100%;
+padding:25px;
 }
 
+/* FOOTER */
 
-/* CONTACT ITEM */
-
-.contact-item{
-display:flex;
-gap:20px;
-margin-bottom:20px;
+.footer-container{
+flex-direction:column;
+align-items:flex-start;
+gap:30px;
 }
 
-
-/* ICON */
-
-.icon{
-width:55px;
-height:55px;
-border-radius:50%;
-display:flex;
-align-items:center;
-justify-content:center;
-font-size:20px;
+.footer-bottom{
+flex-direction:column;
+text-align:center;
+gap:10px;
 }
 
-.orange{
-background:#ff9800;
-color:white;
 }
-
-.white{
-background:white;
-color:#0f2c52;
-}
-
-
-/* TEXT */
-
-.contact-text h3{
-margin:0;
-font-size:16px;
-}
-
-.contact-text p{
-margin-top:6px;
-font-size:14px;
-line-height:1.6;
-color:#d9d9d9;
-}
-
-
-/* DIVIDER */
-
-hr{
-border:0;
-border-top:1px solid rgba(255,255,255,0.2);
-margin:25px 0;
-}
-
 /* ================= POPUP (CAR DETAILS) ================= */
 
 .popup{
 display:none;
 position:fixed;
+
 top:0;
 left:0;
+
 width:100%;
 height:100%;
+overflow-y:auto;
 background:rgba(0,0,0,0.6);
+
+z-index:1000;
 }
 
 .popup-content{
 background:white;
-width:300px;
+width:320px;
 padding:40px;
-margin:100px auto;
+
+margin:0 auto;
+
 border-radius:10px;
 text-align:center;
+
+position:relative;
+top:0;
+max-height:100vh;     /* limits height */
+overflow-y:auto;     /* scroll inside popup */
+animation:slideDown 0.5s ease;
 }
 .popup-content p{
 margin:15px 0;
 }
+.popup-content::-webkit-scrollbar{
+width:6px;
+}
 
+.popup-content::-webkit-scrollbar-thumb{
+background:#888;
+border-radius:10px;
+}
 .close{
 font-size:25px;
 cursor:pointer;
+}
+@keyframes slideDown{
+
+from{
+transform:translateY(-200px);
+opacity:0;
+}
+
+to{
+transform:translateY(100px);
+opacity:1;
+}
+
 }
 
 .book-btn{
@@ -1038,6 +1405,7 @@ padding:15px;
 border-radius:50%;
 box-shadow:0 4px 10px rgba(0,0,0,0.3);
 transition:0.3s;
+    z-index:9999;
 }
 
 .whatsapp:hover{
